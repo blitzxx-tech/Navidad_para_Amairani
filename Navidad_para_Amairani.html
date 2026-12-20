@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensaje de Navidad</title>
+  <style>
+    :root {
+      --bg-pine-dark: #071b14;
+      --bg-pine: #0f3325;
+      --crimson: #b91c1c;
+      --crimson-light: #ef4444;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --cream: #fffbeb;
+      --text-muted: #d1fae5;
+      --card-bg: rgba(10, 32, 23, 0.78);
+      --card-border: rgba(251, 191, 36, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(185, 28, 28, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.14), transparent 50%),
+        linear-gradient(160deg, var(--bg-pine) 0%, var(--bg-pine-dark) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nieve animada */
+    .snowflakes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(110vh) translateX(24px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 580px;
+      padding: 44px 34px;
+      border-radius: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 32px rgba(251, 191, 36, 0.06);
+      text-align: center;
+      animation: fadeIn 0.7s ease-out;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 4px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--crimson));
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(185, 28, 28, 0.28);
+      color: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 14px rgba(251, 191, 36, 0.25);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      padding: 16px 8px;
+      border-radius: 16px;
+      background: rgba(7, 27, 20, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .time-value {
+      display: block;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .target-date-text {
+      font-size: 0.92rem;
+      color: var(--gold-soft);
+      opacity: 0.9;
+    }
+
+    .message-box {
+      text-align: left;
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(7, 27, 20, 0.68);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      line-height: 1.8;
+      font-size: 1.06rem;
+      color: var(--cream);
+      white-space: pre-line;
+      margin-top: 22px;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold-soft);
+      text-align: right;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .card {
+        padding: 34px 20px;
+      }
+      .countdown {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- Vista bloqueada (antes del 25 de diciembre a medianoche) -->
+    <section id="locked-view">
+      <span class="badge">🎄 Regalo de Navidad</span>
+      <h1>Aún no se puede abrir</h1>
+      <p class="subtitle">Este mensaje navideño se desbloqueará automáticamente a la medianoche del 25 de diciembre.</p>
+
+      <div class="countdown" aria-label="Cuenta regresiva para Navidad">
+        <div class="time-box">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+
+      <p class="target-date-text" id="target-date-label"></p>
+    </section>
+
+    <!-- Vista desbloqueada (25 de diciembre a las 00:00) -->
+    <section id="unlocked-view" class="hidden">
+      <span class="badge">🎁 ¡Feliz Navidad!</span>
+      <h1 id="message-title"></h1>
+      <div class="message-box" id="message-body"></div>
+      <p class="signature" id="message-signature"></p>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN: Edita el mensaje y tu firma aquí
+    // =========================================================
+    const CONFIG = {
+      targetDate: "2026-12-25T00:00:00",
+      title: "¡Feliz Navidad!",
+      message:
+        "El 2026 esta a punto de acabarse, muchas cosas han pasado, pero desde que te conoci mi vida cambio, me diste una razon para vivir, hemos tenido tanto como buenos momentos como momentos no tan buenos, pero lo que importa es que aun nos tenemos uno al otro, quiero que sepas que te amo con toda el alma, me dio mucho gusto que hallamos coincidido en ese convivio de banda ya hace un año, y tambien muchas gracias por acordarte de mi cuando regrese de canada, por esta y por mil razones mas es por la que te amo, te deseo una feliz navidad, pasala bien con tus seres queridos, y disfruta con responsabilidad, me hubiera gustado haber pasado esta navidad reunidos juntos tu y yo, pero no pasa nada, tu tranquis, ya sera el otro año.\n\nEspero volver a verte pronto para jugar baraja y hacer algun plan junto a ti, de verdad me gusta pasar tiempo contigo, ya sea en llamada o en persona. Y recuerda preciosa, que te amoooooooo.",
+      signature: "Con todo mi amor ❤️"
+    };
+
+    // Generar copos de nieve decorativos
+    const snowContainer = document.getElementById("snowflakes");
+    const flakeChars = ["❄", "❅", "❆", "•"];
+    for (let i = 0; i < 36; i++) {
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.textContent = flakeChars[i % flakeChars.length];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = 10 + Math.random() * 14 + "px";
+      flake.style.animationDuration = 7 + Math.random() * 10 + "s";
+      flake.style.animationDelay = -Math.random() * 15 + "s";
+      snowContainer.appendChild(flake);
+    }
+
+    const lockedView = document.getElementById("locked-view");
+    const unlockedView = document.getElementById("unlocked-view");
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const targetDateLabel = document.getElementById("target-date-label");
+
+    document.getElementById("message-title").textContent = CONFIG.title;
+    document.getElementById("message-body").textContent = CONFIG.message;
+    document.getElementById("message-signature").textContent = CONFIG.signature;
+
+    const targetTime = new Date(CONFIG.targetDate).getTime();
+
+    targetDateLabel.textContent =
+      "Se abre el: " +
+      new Date(CONFIG.targetDate).toLocaleString("es-MX", {
+        dateStyle: "long",
+        timeStyle: "short"
+      });
+
+    function pad(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function showMessage() {
+      lockedView.classList.add("hidden");
+      unlockedView.classList.remove("hidden");
+    }
+
+    function updateCountdown() {
+      // Agrega ?preview=1 a la URL para ver cómo se ve desbloqueado
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("preview") === "1") {
+        showMessage();
+        return;
+      }
+
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        showMessage();
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
